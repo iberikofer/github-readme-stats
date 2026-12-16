@@ -72,7 +72,7 @@ const fetchTopLanguages = async (
   const CUSTOM_COLORS = {
   "C++": "#89e051",
   "TypeScript": "#3178c6",
-  "Python": "#3178c6",
+  "Python": "#ff7aa2",
   "PowerShell": "#1b4079",
   "Shell": "#012456",
   "JavaScript": "#f7df1e",
