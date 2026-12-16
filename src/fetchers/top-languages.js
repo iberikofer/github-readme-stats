@@ -144,7 +144,6 @@ const fetchTopLanguages = async (
         [prev.node.name]: {
           name: prev.node.name,
           color: CUSTOM_COLORS[prev.node.name] || prev.node.color,
-          prev.node.color,
           size: langSize,
           count: repoCount,
         },
