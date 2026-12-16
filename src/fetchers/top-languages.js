@@ -69,6 +69,15 @@ const fetchTopLanguages = async (
     throw new MissingParamError(["username"]);
   }
 
+  const CUSTOM_COLORS = {
+  "C++": "#ff7aa2",
+  "TypeScript": "#1b4079",
+  "Python": "#3178c6",
+  "PowerShell": "#89e051",
+  "Shell": "#012456",
+  "JavaScript": "#f7df1e",
+};
+
   const res = await retryer(fetcher, { login: username });
 
   if (res.data.errors) {
@@ -134,13 +143,8 @@ const fetchTopLanguages = async (
         ...acc,
         [prev.node.name]: {
           name: prev.node.name,
-          color: 
-            prev.node.name === "C++" ? "#2ea44f" :
-            prev.node.name === "PowerShell" ? "#89e051" :
-            prev.node.name === "Shell" ? "#012456" :
-            prev.node.name === "JavaScript" ? "#f7df1e" :
-            prev.node.name === "Python" ? "#ff7aa2" :
-            prev.node.color,
+          color: CUSTOM_COLORS[prev.node.name] || prev.node.color,
+          prev.node.color,
           size: langSize,
           count: repoCount,
         },
